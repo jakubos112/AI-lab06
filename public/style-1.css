@@ -1,0 +1,298 @@
+* { box-sizing: border-box; }
+
+img { max-width: 100%; height: auto; }
+
+body {
+    background: linear-gradient(to bottom, lightgray, whitesmoke);
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, white, whitesmoke);
+    border-bottom: 3px solid navy;
+    box-shadow: 0 2px 5px whitesmoke;
+}
+
+header h1 {
+    color: navy;
+    font-size: 42px;
+    margin: 0;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px whitesmoke;
+}
+
+.container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 25px;
+    padding: 0 15px;
+}
+
+main {
+    flex: 1;
+}
+
+aside.sidebar {
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.sidebar-box {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin: 25px 0;
+    border-right: 5px solid gold;
+    box-shadow: 0 2px 8px whitesmoke;
+    animation: slideIn 0.5s ease-out;
+}
+
+.sidebar-box h3 {
+    color: navy;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 700;
+    border-bottom: 2px solid gold;
+    padding-bottom: 8px;
+}
+
+.sidebar-box h4 {
+    color: #555;
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.sidebar-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-box ul li {
+    padding: 10px 0;
+    border-bottom: 1px solid whitesmoke;
+    font-size: 15px;
+}
+
+.sidebar-box ul li:last-child {
+    border-bottom: none;
+}
+
+.sidebar-box ul li strong {
+    color: navy;
+}
+
+.sidebar-box ul li small {
+    color: gray;
+    font-size: 13px;
+}
+
+section {
+    background: white;
+    border-radius: 10px;
+    margin: 25px 0;
+    max-width: 100%;
+    padding: 35px;
+    border-left: 5px solid gold;
+    box-shadow: 0 2px 8px whitesmoke;
+    animation: slideIn 0.5s ease-out;
+}
+
+section h2 {
+    color: navy;
+    font-size: 30px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    border-bottom: 2px solid gold;
+    padding-bottom: 12px;
+}
+
+section h2::before {
+    content: "⚽ ";
+    color: gold;
+}
+
+section h3 {
+    color: #555;
+    font-size: 22px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+section p {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: #444;
+    line-height: 1.8;
+}
+
+ul {
+    padding-left: 30px;
+    margin-bottom: 18px;
+}
+
+ul li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    line-height: 2;
+    color: gray;
+    padding: 5px 0;
+    transition: all 0.3s;
+}
+
+ul li:hover {
+    color: navy;
+    padding-left: 5px;
+    font-weight: 600;
+}
+
+footer {
+    background: navy;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+    font-size: 15px;
+    border-top: 4px solid gold;
+}
+
+footer a {
+    color: gold;
+    text-decoration: none;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.photo {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 2px solid gold;
+    background-size: cover;
+    background-position: center top;
+    aspect-ratio: 3 / 2;
+    box-shadow: 0 3px 10px #bbb;
+    transition: all 0.3s;
+}
+
+.photo:hover {
+    transform: scale(1.08) rotate(1deg);
+    box-shadow: 0 5px 15px #999;
+}
+
+.photo img {
+    display: none;
+}
+
+.photo-grid .photo:nth-child(1) {
+    background-image: url('assets/mbappe.jpg');
+}
+
+.photo-grid .photo:nth-child(2) {
+    background-image: url('assets/vinicius.webp');
+}
+
+.photo-grid .photo:nth-child(3) {
+    background-image: url('assets/bellingham.webp');
+}
+
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside.sidebar {
+        width: 100%;
+        max-width: 800px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+
+    section {
+        margin: 20px 0;
+        padding: 25px;
+    }
+
+    section h2 {
+        font-size: 26px;
+    }
+
+    section h3 {
+        font-size: 20px;
+    }
+
+    .sidebar-box {
+        margin: 20px 0;
+        padding: 20px;
+    }
+
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 25px 10px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    section {
+        margin: 15px 0;
+        padding: 20px;
+    }
+
+    section h2 {
+        font-size: 24px;
+    }
+
+    section h3 {
+        font-size: 19px;
+    }
+
+    .sidebar-box {
+        margin: 15px 0;
+        padding: 18px;
+    }
+
+    footer {
+        padding: 25px 15px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}

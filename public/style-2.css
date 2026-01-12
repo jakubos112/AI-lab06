@@ -1,0 +1,357 @@
+* { box-sizing: border-box; }
+
+img { max-width: 100%; height: auto; }
+
+body {
+    font-family: 'Impact', sans-serif;
+    color: floralwhite;
+    margin: 0;
+    padding: 0;
+    text-transform: uppercase;
+    background: url('assets/santiago.jpg') center / cover no-repeat fixed, black;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.6));
+    opacity: 1;
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, navy, darkblue);
+    border-bottom: 5px solid white;
+    box-shadow: 0 3px 8px black;
+    animation: slideDown 0.6s ease-out;
+}
+
+header img {
+    content: url('assets/real.png');
+    border-radius: 8px;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+header h1 {
+    font-family: "Copperplate", "Arial Black", Impact, sans-serif;
+    color: #d5c127;
+    font-size: 48px;
+    margin: 0;
+    font-weight: 100;
+    text-transform: uppercase;
+    text-shadow: 20px 20px 30px gold;
+}
+
+.container {
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    gap: 20px;
+    padding: 0 15px;
+}
+
+main {
+    flex: 1;
+}
+
+aside.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.sidebar-box {
+    background: linear-gradient(135deg, navy, #001a4d);
+    border-radius: 5px;
+    padding: 20px;
+    margin: 30px 0;
+    border-right: 6px dotted gold;
+    box-shadow: 0 4px 12px black;
+    animation: fadeIn 0.7s ease-out;
+}
+
+.sidebar-box h3 {
+    color: gold;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    border-bottom: 3px dashed gold;
+    padding-bottom: 8px;
+    text-shadow: 1px 1px 3px black;
+}
+
+.sidebar-box h4 {
+    color: white;
+    font-size: 16px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.sidebar-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-box ul li {
+    padding: 12px 8px;
+    border-bottom: 1px dotted gold;
+    font-size: 14px;
+    text-transform: none;
+    background: linear-gradient(90deg, transparent, #00264d);
+    margin-bottom: 8px;
+    border-radius: 3px;
+}
+
+.sidebar-box ul li:last-child {
+    border-bottom: none;
+}
+
+.sidebar-box ul li strong {
+    color: gold;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.sidebar-box ul li small {
+    color: darkgray;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
+
+section {
+    background: linear-gradient(135deg, navy, darkblue);
+    margin: 30px 0;
+    max-width: 100%;
+    padding: 25px;
+    border-left: 8px dashed gold;
+    color: white;
+    box-shadow: 0 4px 12px black;
+    animation: fadeIn 0.7s ease-out;
+}
+
+section h2 {
+    color: white;
+    font-size: 32px;
+    margin-bottom: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 4px dotted gold;
+    padding-bottom: 10px;
+    text-shadow: 2px 2px 4px black;
+}
+
+section h2::after {
+    content: " 🏆";
+}
+
+section h3 {
+    color: gold;
+    font-size: 24px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+section p {
+    font-size: 20px;
+    line-height: 2;
+    margin-bottom: 16px;
+    color: #f0f0f0;
+    font-family: "Palatino", Georgia, "Times New Roman", serif;
+    text-transform: none;
+    font-style: italic;
+}
+
+section ul {
+    padding-left: 0;
+    margin-bottom: 22px;
+    list-style: none;
+}
+
+section ul li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-left: 4px double gold;
+    border-radius: 6px;
+}
+
+footer {
+    background: navy;
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 40px;
+    font-size: 18px;
+    border-top: 8px double gold;
+}
+
+.photo-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.photo {
+    overflow: hidden;
+    border-radius: 5px;
+    border: 2px dashed gold;
+    background-size: cover;
+    background-position: center top;
+    aspect-ratio: 3 / 2;
+    box-shadow: 0 4px 10px black;
+    transition: all 0.4s;
+}
+
+.photo:hover {
+    transform: scale(1.1) rotate(-2deg);
+    border: 3px solid gold;
+    box-shadow: 0 8px 20px gold;
+}
+
+.photo img {
+    display: none;
+}
+
+.photo-grid .photo:nth-child(1) {
+    background-image: url('assets/cristiano.jpg');
+    background-position: 25% center;
+}
+
+.photo-grid .photo:nth-child(2) {
+    background-image: url('assets/delima.jpg');
+    background-position: center top;
+}
+
+.photo-grid .photo:nth-child(3) {
+    background-image: url('assets/zidane.webp');
+    background-position: center top;
+}
+
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside.sidebar {
+        width: 100%;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 0;
+    }
+
+    header h1 {
+        font-size: 38px;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+
+    section {
+        margin: 20px 0;
+        padding: 18px;
+    }
+
+    section h2 {
+        font-size: 24px;
+        padding-bottom: 8px;
+    }
+
+    section h3 {
+        font-size: 20px;
+    }
+
+    section p, section ul li {
+        font-size: 16px;
+    }
+
+    .sidebar-box {
+        margin: 20px 0;
+        padding: 18px;
+    }
+
+    ul {
+        padding-left: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px 0;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    body {
+        background-attachment: scroll;
+        background-position: center;
+    }
+
+    section {
+        margin: 12px 0;
+        padding: 15px;
+        border-left-width: 6px;
+    }
+
+    section h2 {
+        font-size: 22px;
+        border-bottom-width: 3px;
+    }
+
+    section h3 {
+        font-size: 18px;
+    }
+
+    section p, section ul li {
+        font-size: 16px;
+    }
+
+    .sidebar-box {
+        margin: 12px 0;
+        padding: 15px;
+    }
+
+    section ul li {
+        padding: 6px 8px;
+    }
+
+    footer {
+        padding: 20px 0;
+        font-size: 16px;
+    }
+}
